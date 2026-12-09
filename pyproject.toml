@@ -7,7 +7,7 @@ name = "titans-flax"
 version = "0.1.0"
 description = "Titans: Learning to Memorize at Test Time - Flax NNX Implementation"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 license = "MIT"
 authors = [{ name = "Mahdi Shafiei" }]
 keywords = ["deep-learning", "transformers", "memory", "jax", "flax", "attention", "sequence-modeling"]
