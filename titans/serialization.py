@@ -48,6 +48,7 @@ class TitansCheckpoint:
         model: TitansModel,
         step: int,
         config: TitansConfig,
+        *,
         metrics: dict[str, float] | None = None,
         metadata: dict[str, Any] | None = None,
         optimizer: nnx.Optimizer | None = None,

@@ -11,6 +11,7 @@ from flax import nnx
 import jax
 from jax import Array, lax
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 
 # Named constants (per audit recommendation to extract magic numbers)
 # Threshold below which sequential scan is used instead of associative scan
@@ -97,14 +98,14 @@ class EnhancedNeuralLongTermMemory(nnx.Module):
     def __init__(
         self,
         d_model: int,
+        *,
         memory_depth: int = 2,
         momentum_decay: float = 0.9,
         learning_rate: float = 0.01,
         forget_rate: float = 0.1,
         parallel_config: ParallelTrainingConfig | None = None,
-        *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Enhanced Neural Long-term Memory.
 

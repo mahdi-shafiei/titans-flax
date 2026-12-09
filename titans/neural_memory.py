@@ -6,6 +6,7 @@ from flax import nnx
 import jax
 from jax import Array
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 
 # Named constants (per audit recommendation to extract magic numbers)
 # Standard deviation for memory weight initialization
@@ -36,7 +37,7 @@ class NeuralLongTermMemory(nnx.Module):
         forget_rate: float = 0.1,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Neural Long-term Memory.
 
@@ -297,7 +298,7 @@ class PersistentMemory(nnx.Module):
         d_model: int,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize persistent memory.
 
