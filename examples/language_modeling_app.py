@@ -14,6 +14,7 @@ from typing import Any
 from flax import nnx
 import jax
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 import optax
 import tiktoken
 
@@ -207,7 +208,7 @@ class TitansLanguageModel(nnx.Module):
         titans_config: TitansConfig,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize language model.
 

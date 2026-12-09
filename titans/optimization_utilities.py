@@ -13,6 +13,7 @@ from typing import Any
 from flax import nnx
 import jax
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 import numpy as np
 
 from .config import TitansConfig
@@ -48,7 +49,7 @@ class MemoryOptimizer:
         model: TitansModel,
         batch_size: int,
         seq_len: int,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ) -> MemoryProfile:
         """Estimate memory usage for given configuration.
 

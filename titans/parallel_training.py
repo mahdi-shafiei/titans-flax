@@ -10,6 +10,7 @@ from flax import nnx
 import jax
 from jax import lax
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 
 
 class ChunkState(NamedTuple):
@@ -71,14 +72,14 @@ class ParallelNeuralMemory(nnx.Module):
     def __init__(
         self,
         d_model: int,
+        *,
         memory_depth: int = 2,
         momentum_decay: float = 0.9,
         learning_rate: float = 0.01,
         forget_rate: float = 0.1,
         parallel_config: ParallelMemoryConfig | None = None,
-        *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize parallel neural memory.
 

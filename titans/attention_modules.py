@@ -3,6 +3,7 @@
 from flax import nnx
 from jax import Array
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 
 
 def create_causal_mask(seq_len: int) -> Array:
@@ -36,7 +37,7 @@ class CausalAttention(nnx.Module):
         use_bias: bool = True,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         super().__init__()
 
@@ -68,7 +69,7 @@ class SlidingWindowAttention(nnx.Module):
         use_bias: bool = True,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         super().__init__()
 
@@ -103,7 +104,7 @@ class ConvolutionalLayer(nnx.Module):
         use_bias: bool = True,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         super().__init__()
 

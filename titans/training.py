@@ -128,6 +128,7 @@ class TitansTrainer:
         config: TitansConfig,
         train_dataset: Iterator[dict[str, jax.Array]],
         val_dataset: Iterator[dict[str, jax.Array]] | None = None,
+        *,
         checkpoint_dir: Path | None = None,
         use_wandb: bool = False,
         wandb_project: str = "titans",

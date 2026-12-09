@@ -10,6 +10,7 @@ This implements the four variants of Titans with clean architecture:
 from flax import nnx
 import jax
 import jax.numpy as jnp
+from jax.typing import DTypeLike
 
 from .attention_modules import CausalAttention, SlidingWindowAttention
 from .neural_memory import MemoryState, NeuralLongTermMemory, PersistentMemory
@@ -29,12 +30,12 @@ class TitansMAC(nnx.Module):
         d_model: int,
         num_heads: int,
         chunk_size: int,
+        *,
         memory_depth: int = 2,
         num_persistent_tokens: int = 64,
         dropout_rate: float = 0.0,
-        *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Titans MAC."""
         super().__init__()
@@ -198,12 +199,12 @@ class TitansMAG(nnx.Module):
         d_model: int,
         num_heads: int,
         window_size: int,
+        *,
         memory_depth: int = 2,
         num_persistent_tokens: int = 64,
         dropout_rate: float = 0.0,
-        *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Titans MAG."""
         super().__init__()
@@ -312,12 +313,12 @@ class TitansMAL(nnx.Module):
         d_model: int,
         num_heads: int,
         window_size: int,
+        *,
         memory_depth: int = 2,
         num_persistent_tokens: int = 64,
         dropout_rate: float = 0.0,
-        *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Titans MAL."""
         super().__init__()
@@ -408,7 +409,7 @@ class TitansLMM(nnx.Module):
         num_persistent_tokens: int = 64,
         *,
         rngs: nnx.Rngs,
-        dtype: jnp.dtype = jnp.float32,
+        dtype: DTypeLike = jnp.float32,
     ):
         """Initialize Titans LMM."""
         super().__init__()
