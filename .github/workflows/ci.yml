@@ -5,6 +5,8 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "23 9 * * 1" # weekly dependency audit
   release:
     types: [published]
 
@@ -16,6 +18,7 @@ jobs:
   # Code quality checks
   lint:
     name: Code Quality
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +33,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
+      - name: Refuse automated dependency-update bot configuration
+        run: pre-commit run no-dependabot-config --all-files
+
       - name: Check code formatting with Ruff
         run: ruff format --check titans/
 
@@ -43,6 +49,7 @@ jobs:
   # Unit tests
   test:
     name: Unit Tests
+    if: github.event_name != 'schedule'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -179,6 +186,7 @@ jobs:
   # Documentation tests
   docs:
     name: Documentation
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
 
     steps:
@@ -217,32 +225,22 @@ jobs:
     name: Security Scan
     runs-on: ubuntu-latest
     permissions:
-      security-events: write
       contents: read
-      actions: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7  # pragma: allowlist secret
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2  # pragma: allowlist secret
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
 
-      - name: Install Bandit
-        run: pip install bandit[sarif]
+      - name: Audit locked dependencies
+        uses: avitai/substrax/.github/actions/audit-lock@9c1b74f8fa3a288676adf6c2f73b54f00c581f0e # pragma: allowlist secret
 
       - name: Run Bandit security scan
-        run: bandit -r titans/ -f sarif -o bandit-results.sarif || true
-
-      - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: bandit-results.sarif
-        # Only upload on push events or PRs from the same repo (not forks)
-        # continue-on-error prevents failure if code scanning isn't enabled
-        if: always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-        continue-on-error: true
+        if: ${{ !cancelled() }}
+        run: uvx --from "bandit[toml]==1.8.6" bandit -c pyproject.toml -r titans -ll
 
   # Package building and testing
   build:
@@ -316,7 +314,7 @@ jobs:
   cleanup:
     name: Cleanup
     runs-on: ubuntu-latest
-    if: always()
+    if: always() && github.event_name != 'schedule'
     needs: [benchmark, build]
 
     steps:

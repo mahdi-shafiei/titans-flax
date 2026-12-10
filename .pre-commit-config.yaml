@@ -4,6 +4,13 @@
 # Update: pre-commit autoupdate
 
 repos:
+  # Dependency updates are maintainer pull requests, never a bot's; the hook fails while a
+  # Dependabot configuration is tracked.
+  - repo: https://github.com/avitai/substrax
+    rev: 9c1b74f8fa3a288676adf6c2f73b54f00c581f0e # pragma: allowlist secret
+    hooks:
+      - id: no-dependabot-config
+
   # Ruff - Fast Python linter and formatter (replaces flake8, isort, black, etc.)
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.11.11
