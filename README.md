@@ -33,11 +33,11 @@ A complete implementation of the **Titans** architecture from the paper *"Titans
 
 ### Requirements
 
-- Python 3.11+
-- JAX 0.4.20+
-- Flax 0.8.0+
+- Python 3.11.5+
+- JAX 0.6.1+
+- Flax 0.12.0+
 - Optax 0.1.7+
-- tiktoken 0.8.0+ (for proper tokenization)
+- tiktoken 0.9.0+ (for tokenization)
 
 ### Install from Source
 
@@ -132,8 +132,8 @@ config.training.learning_rate = 1e-4
 ## 🎯 Complete Example: Language Modeling
 
 ```python
-from titans import create_titans_model, get_config, create_config_for_task
-import jax.numpy as jnp
+import jax
+from titans import create_config_for_task, create_titans_model
 
 # Create a configuration for language modeling
 config = create_config_for_task("language_modeling", "medium")
@@ -149,10 +149,12 @@ model = create_titans_model(
 
 # Example: Process text embeddings (you would typically use a tokenizer)
 batch_size, seq_len = 2, 128
-vocab_size = 1000
 
 # Simulate token embeddings
-embeddings = jnp.random.normal(jnp.random.key(42), (batch_size, seq_len, config.architecture.d_model))
+embeddings = jax.random.normal(
+    jax.random.key(42),
+    (batch_size, seq_len, config.architecture.d_model),
+)
 
 # Process through Titans with test-time adaptation
 output = model(embeddings, deterministic=False)  # Enable memory adaptation
@@ -181,7 +183,7 @@ python examples/language_modeling_app.py
 ```
 
 **Features:**
-- ✅ **Proper Tokenization**: Uses OpenAI's tiktoken with GPT-2 BPE encoding
+- ✅ **Proper Tokenization**: Uses `tiktoken` with GPT-2 BPE encoding
 - ✅ **Real Dataset**: Shakespeare's complete sonnets (2,469 lines)
 - ✅ **Automatic Preprocessing**: Text parsing and train/validation splits
 - ✅ **Memory Adaptation**: Neural memory adapts during training and inference
@@ -227,25 +229,31 @@ print(f"Benchmarked {len(results)} variants successfully")
 
 ## 🔬 Research and Reproduction
 
-Reproduce experiments from the original paper:
+Reproduce experiments from the original paper using the `paper_reproduction` suite:
 
 ```python
-from titans.research_utilities import PaperExperiments
+from paper_reproduction import (
+    AblationStudyExperiment,
+    FullPaperReproduction,
+    NeedleInHaystackExperiment,
+    ScalingAnalysisExperiment,
+)
 
-# Run paper reproduction experiments
-experiments = PaperExperiments()
+# Run individual paper experiments
+needle_results = NeedleInHaystackExperiment().run()
+scaling_results = ScalingAnalysisExperiment().run()
+ablation_results = AblationStudyExperiment().run()
 
-# Needle-in-haystack experiments (Table 2)
-needle_results = experiments.needle_in_haystack_experiment()
+# Or run the full reproduction suite
+reproduction = FullPaperReproduction()
+all_results = reproduction.run_full_reproduction()
+```
 
-# Scaling analysis (Figure 7)
-scaling_results = experiments.scaling_analysis_experiment()
+You can also invoke the suite from the command line:
 
-# Ablation study (Table 5)
-ablation_results = experiments.ablation_study_experiment()
-
-# Run all experiments
-all_results = experiments.run_all_experiments()
+```bash
+python -m paper_reproduction.paper_reproduction --mode validate
+python -m paper_reproduction.paper_reproduction --mode core
 ```
 
 ## 🚄 Training and Fine-tuning
@@ -418,12 +426,15 @@ comparison = profiler.compare_variants(
 ### Memory Analysis
 
 ```python
+import jax
+import jax.numpy as jnp
+
 # Track memory evolution during processing
 memory_magnitudes = []
 model.reset_memory()
 
 for i in range(10):
-    x = jnp.random.normal(jnp.random.key(i), (1, 64, 256))
+    x = jax.random.normal(jax.random.key(i), (1, 64, 256))
     _ = model(x, deterministic=False)
 
     memory_state = model.get_memory_state()
@@ -441,15 +452,15 @@ Run the full test suite:
 
 ```bash
 # Run all tests
-pytest
+pytest tests/
 
-# Run specific test categories
-pytest -m "not slow"          # Skip slow tests
-pytest -m "integration"       # Run integration tests
-pytest tests/test_titans.py   # Run core tests
+# Run specific test modules
+pytest tests/test_core.py                 # Core model and variants
+pytest tests/test_neural_memory.py        # Neural long-term memory
+pytest tests/test_attention_modules.py    # Attention modules
 
 # Generate coverage report
-pytest --cov=titans --cov-report=html
+pytest tests/ --cov=titans --cov-report=html
 ```
 
 ## 🧹 Cleanup
@@ -480,18 +491,18 @@ When installing packages with version specifiers, always quote them to prevent s
 
 ```bash
 # ✅ Correct - prevents shell redirection artifacts
-pip install 'tiktoken>=0.8.0'
+pip install 'tiktoken>=0.9.0'
 pip install "package>=1.0.0"
 
 # ❌ Avoid - may create unwanted files in some environments
-pip install tiktoken>=0.8.0
+pip install tiktoken>=0.9.0
 ```
 
-This prevents AI tools and some shell environments from misinterpreting `>=` as redirection operators.
+This prevents shells from misinterpreting `>=` as redirection operators.
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+We welcome contributions! Please see our [Contributing Guide](https://github.com/mahdi-shafiei/titans-flax/blob/main/CONTRIBUTING.md) for details.
 
 ### Development Setup
 
@@ -506,27 +517,25 @@ pre-commit install
 
 ```bash
 # Format code
-black titans/
-isort titans/
-
-# Type checking
-mypy titans/
+ruff format titans/
+ruff format --check titans/
 
 # Linting
-ruff titans/
+ruff check titans/
+
+# Type checking
+pyright titans/
 ```
 
 ## 📊 Benchmarks
 
-Performance comparison on various tasks:
+Throughput, latency, and memory usage depend on hardware, JAX/XLA compilation settings, sequence length, and variant configuration. Measure performance on your target hardware using the built-in benchmark runner:
 
-| Model | Variant | Params | Memory (MB) | Speed (tok/s) | Long Context |
-|-------|---------|--------|-------------|---------------|--------------|
-| Titans-Small | MAC | 50M | 200 | 1,200 | ✅ 2M+ tokens |
-| Titans-Medium | MAG | 200M | 800 | 800 | ✅ 1M+ tokens |
-| Titans-Large | MAC | 500M | 2,000 | 400 | ✅ 2M+ tokens |
-
-*Benchmarks run on A100 GPU with mixed precision*
+```bash
+titans-benchmark
+# or
+python examples/benchmark.py
+```
 
 ## 📚 Paper Implementation
 
@@ -546,18 +555,18 @@ This implementation closely follows the original paper:
 
 ## 🛡️ License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/mahdi-shafiei/titans-flax/blob/main/LICENSE) file for details.
 
 ## 📜 Citation
 
 If you use this implementation in your research, please cite both the original paper and this implementation:
 
 ```bibtex
-@article{behrouz2026titans,
+@article{behrouz2025titans,
   title={Titans: Learning to Memorize at Test Time},
   author={Behrouz, Ali and Zhong, Peilin and Mirrokni, Vahab},
   journal={arXiv preprint arXiv:2501.00663},
-  year={2026}
+  year={2025}
 }
 
 @software{titans_flax_implementation,
