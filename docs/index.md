@@ -1,6 +1,6 @@
 # Titans: Learning to Memorize at Test Time
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11.5+](https://img.shields.io/badge/python-3.11.5+-blue.svg)](https://www.python.org/downloads/)
 [![JAX](https://img.shields.io/badge/JAX-compatible-green.svg)](https://jax.readthedocs.io/)
 [![Flax NNX](https://img.shields.io/badge/Flax-NNX-orange.svg)](https://flax.readthedocs.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -27,11 +27,14 @@ A complete implementation of the **Titans** architecture from the paper *"Titans
 
 ## 🛠️ Quick Installation
 
+Install from source:
 ```bash
-pip install titans-flax
+git clone https://github.com/mahdi-shafiei/titans-flax.git
+cd titans-flax
+pip install -e .
 ```
 
-For development:
+For development and documentation:
 ```bash
 git clone https://github.com/mahdi-shafiei/titans-flax.git
 cd titans-flax
@@ -91,10 +94,9 @@ Complete API documentation with automatically generated references for all modul
 
 === "Language Modeling"
     ```python
-    from titans import get_config
-    from titans.core import create_titans_model, create_config_for_task
+    from titans import create_config_for_task, create_titans_model
 
-    config = get_config("language_modeling")
+    config = create_config_for_task("language_modeling", model_size="medium")
     model = create_titans_model(
         variant=config.variant,
         d_model=config.architecture.d_model,
@@ -107,8 +109,7 @@ Complete API documentation with automatically generated references for all modul
 
 === "Long Context Processing"
     ```python
-    from titans import get_config
-    from titans.core import create_titans_model
+    from titans import create_titans_model, get_config
 
     config = get_config("long_context")
     model = create_titans_model(
@@ -121,10 +122,10 @@ Complete API documentation with automatically generated references for all modul
 
 === "Research & Experimentation"
     ```python
-    from titans.research_utilities import PaperExperiments
+    from paper_reproduction import FullPaperReproduction
 
-    experiments = PaperExperiments()
-    results = experiments.run_all_experiments()
+    reproduction = FullPaperReproduction()
+    results = reproduction.run_full_reproduction()
     ```
 
 ## 📈 Performance Highlights
@@ -147,11 +148,11 @@ This implementation is based on the paper "Titans: Learning to Memorize at Test 
 
 - **Issues**: [GitHub Issues](https://github.com/mahdi-shafiei/titans-flax/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/mahdi-shafiei/titans-flax/discussions)
-- **Contributing**: See our [Contributing Guide](CONTRIBUTING.md)
+- **Contributing**: See our [Contributing Guide](https://github.com/mahdi-shafiei/titans-flax/blob/main/CONTRIBUTING.md)
 
 ## 📄 License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](https://github.com/mahdi-shafiei/titans-flax/blob/main/LICENSE) for details.
 
 ---
 
@@ -177,8 +178,7 @@ trainer = TitansTrainer(model, config)
 ## Advanced Usage
 
 ```python
-from titans import get_config
-from titans.core import create_titans_model, create_config_for_task
+from titans import create_config_for_task, create_titans_model, get_config
 
 # Use predefined configurations
 config = get_config("long_context")
@@ -190,7 +190,4 @@ model = create_titans_model(
 
 # Or create task-specific configuration
 config = create_config_for_task("language_modeling", "medium")
-
-# Create model with configuration
-from titans.core import create_titans_model
 ```

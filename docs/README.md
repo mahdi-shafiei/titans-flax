@@ -6,10 +6,10 @@ This directory contains the documentation for the Titans project, built with MkD
 
 ### Prerequisites
 
-Install the documentation dependencies:
+Install the documentation dependencies from a local checkout:
 
 ```bash
-pip install "titans-flax[docs]"
+pip install -e ".[docs]"
 ```
 
 Or install the dependencies directly:
