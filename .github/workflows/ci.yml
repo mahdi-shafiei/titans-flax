@@ -207,18 +207,10 @@ jobs:
       - name: Run doctests
         run: |
           echo "Running doctests..."
-          pytest --doctest-modules titans/ -v --ignore=titans/__main__.py || true
+          pytest --doctest-modules titans/ -v --ignore=titans/__main__.py
 
       - name: Test README examples
-        run: |
-          # Extract and test code blocks from README
-          python -c "
-          import titans
-
-          # Test basic import and creation
-          model = titans.create_titans_model('mac', d_model=64, seed=42)
-          print('README examples work correctly')
-          "
+        run: pytest tests/test_readme_examples.py -v
 
   # Security scanning
   security:
