@@ -81,6 +81,7 @@ dev = [
     "pre-commit>=4.3.0",
     "ruff>=0.1.11",
     "pyright>=1.1.401",
+    "sybil>=10.2.0",
 ]
 
 research = ["tensorboard>=2.15.0", "jupyter>=1.0.0", "ipykernel>=6.25.0", "notebook>=7.0.0"]

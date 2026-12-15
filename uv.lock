@@ -6041,6 +6041,15 @@ wheels = [
 ]
 
 [[package]]
+name = "sybil"
+version = "10.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/8a/0be1965fde349571cd31b4e9c993f9716bd9d2ff9827fed5ee780de392bd/sybil-10.2.0.tar.gz", hash = "sha256:b2a41dd63aad5f6a348d95b1e957361df2bd0f5d88db071b14854411cb4cdecd", size = 86597, upload-time = "2026-11-22T15:19:22.706Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0f/9d/3acf537c2bcb5a5e3ade95f9645439eeb1c26435e766c6ad65a87c500f5f/sybil-10.2.0-py3-none-any.whl", hash = "sha256:21d1d3ca56f40bac5d05cf6d7719a53b8ee8265c13cc151014ea4cf296d7abe5", size = 41512, upload-time = "2026-11-22T15:19:21.594Z" },
+]
+
+[[package]]
 name = "tensorboard"
 version = "2.22.0"
 source = { registry = "https://pypi.org/simple" }
@@ -6268,6 +6277,7 @@ all = [
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
     { name = "ruff" },
+    { name = "sybil" },
     { name = "tensorboard" },
 ]
 dev = [
@@ -6280,6 +6290,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
     { name = "ruff" },
+    { name = "sybil" },
 ]
 docs = [
     { name = "mike" },
@@ -6356,6 +6367,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.11" },
     { name = "scipy", specifier = ">=1.10.0" },
     { name = "seaborn", specifier = ">=0.12.0" },
+    { name = "sybil", marker = "extra == 'dev'", specifier = ">=10.2.0" },
     { name = "tensorboard", marker = "extra == 'research'", specifier = ">=2.15.0" },
     { name = "tiktoken", specifier = ">=0.9.0" },
     { name = "titans-flax", extras = ["dev", "research", "gpu", "docs"], marker = "extra == 'all'" },

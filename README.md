@@ -170,15 +170,10 @@ print(f"Memory norm: {model.get_memory_norm():.4f}")
 
 The `examples/language_modeling_app.py` includes real dataset integration:
 
-```python
-# The example now uses tiktoken for proper tokenization
-from tiktoken import get_encoding
-
-# And includes Shakespeare's complete sonnets as training data
-# Located in examples/data/shakespeare.txt
-# Automatically parsed and split into training/validation sets
-
-# Run the complete example:
+```bash
+# Uses tiktoken (from tiktoken import get_encoding) for GPT-2 BPE tokenization
+# and Shakespeare's complete sonnets in examples/data/shakespeare.txt
+# (automatically parsed and split into training/validation sets).
 python examples/language_modeling_app.py
 ```
 
@@ -192,6 +187,7 @@ python examples/language_modeling_app.py
 
 ## 📈 Performance Benchmarking
 
+<!-- skip: next -->
 ```python
 from titans import TitansBenchmark
 
@@ -231,6 +227,7 @@ print(f"Benchmarked {len(results)} variants successfully")
 
 Reproduce experiments from the original paper using the `paper_reproduction` suite:
 
+<!-- skip: next -->
 ```python
 from paper_reproduction import (
     AblationStudyExperiment,
@@ -260,7 +257,9 @@ python -m paper_reproduction.paper_reproduction --mode core
 
 ### Basic Training
 
+<!-- skip: next -->
 ```python
+from pathlib import Path
 from titans import TitansTrainer, create_synthetic_dataset
 
 # Create model and datasets
@@ -284,6 +283,7 @@ summary = trainer.train(num_epochs=10)
 
 ### Advanced Training Features
 
+<!-- skip: next -->
 ```python
 # Resume from checkpoint
 trainer.resume_from_checkpoint(step=5000)
@@ -302,7 +302,7 @@ lr_schedule = LearningRateScheduler.cosine_decay_with_warmup(
 from titans.optimization_utilities import GradientCheckpointing
 
 checkpointed_model = GradientCheckpointing.create_checkpointed_model(
-    model, checkpoint_every_n_layers=2
+    model, _checkpoint_every_n_layers=2
 )
 ```
 
@@ -310,6 +310,7 @@ checkpointed_model = GradientCheckpointing.create_checkpointed_model(
 
 ### Saving and Loading
 
+<!-- skip: next -->
 ```python
 from titans import TitansCheckpoint, ModelExporter
 
@@ -333,6 +334,7 @@ exported_model = ModelExporter.load_for_inference("./exported_model", rngs)
 
 ### Memory State Management
 
+<!-- skip: next -->
 ```python
 from titans import MemoryStateManager
 
@@ -352,6 +354,7 @@ comparison = memory_manager.compare_memory_states("baseline", "domain_adapted")
 
 ### Memory Optimization
 
+<!-- skip: next -->
 ```python
 from titans.optimization_utilities import MemoryOptimizer
 
@@ -374,6 +377,7 @@ optimal_chunk = MemoryOptimizer.optimize_chunk_size(
 
 ### Inference Optimization
 
+<!-- skip: next -->
 ```python
 from titans.optimization_utilities import InferenceOptimizer
 
@@ -394,6 +398,7 @@ output = streaming_fn(long_input, reset_memory=True)
 
 ### Quantization and Mixed Precision
 
+<!-- skip: next -->
 ```python
 from titans.optimization_utilities import QuantizationUtils
 
@@ -401,13 +406,14 @@ from titans.optimization_utilities import QuantizationUtils
 quantized_model = QuantizationUtils.quantize_to_int8(model)
 
 # Mixed precision training
-mixed_precision_model = QuantizationUtils.mixed_precision_conversion(model, use_fp16=True)
+mixed_precision_model = QuantizationUtils.mixed_precision_conversion(model, _use_fp16=True)
 ```
 
 ## 📊 Performance Analysis
 
 ### Thorough Profiling
 
+<!-- skip: next -->
 ```python
 from titans.optimization_utilities import PerformanceProfiler
 
@@ -425,6 +431,7 @@ comparison = profiler.compare_variants(
 
 ### Memory Analysis
 
+<!-- skip: next -->
 ```python
 import jax
 import jax.numpy as jnp
